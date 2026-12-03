@@ -42,7 +42,7 @@
 
 ## 在 Chrome 里打开
 
-这是一个未上架的 Chrome 扩展，用「加载已解压的扩展程序」安装。当前版本 1.6.27。
+用「加载已解压的扩展程序」安装。当前版本 1.6.29。隐私说明见 [docs/privacy.html](docs/privacy.html)。
 
 1. 下载这个仓库并解压，或执行 `git clone`。文件夹里要能看到 `manifest.json`。
 2. 打开 Chrome，地址栏输入 `chrome://extensions`。

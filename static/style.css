@@ -1249,6 +1249,28 @@ html[data-theme="night"] .welcome-logo {
   padding: 20px 22px;
 }
 
+.privacy-modal {
+  width: min(520px, 92vw);
+}
+
+.privacy-list {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.privacy-list li + li {
+  margin-top: 8px;
+}
+
+.privacy-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .modal-head {
   display: flex;
   align-items: center;

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>对译隐私说明</title>
+  <style>
+    body { margin: 0; background: #f7f6f3; color: #1c1917; font: 16px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 72px; }
+    h1 { font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+    h2 { font-size: 20px; margin: 32px 0 8px; }
+    p, li { margin: 8px 0; }
+    .meta { color: #57534e; }
+    a { color: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>对译隐私说明</h1>
+    <p class="meta">适用于 Chrome 扩展「对译」。最近更新：2026 年 12 月 3 日。</p>
+
+    <h2>对译做什么</h2>
+    <p>对译在你自己的电脑上打开英文 PDF 或 Word，做成中英对照文稿。你在中文里修改后，英文会按你的修改回译。扩展没有开发者运营的服务器。</p>
+
+    <h2>保存在这台浏览器里的内容</h2>
+    <ul>
+      <li>你导入和编辑的文稿，以及继续编辑所需的本地记录。</li>
+      <li>你填写的翻译服务商、模型名称和 API 密钥。</li>
+      <li>你是否已经阅读并同意本说明。</li>
+    </ul>
+    <p>这些内容只写在扩展自己的本地存储里。卸载扩展或在 Chrome 扩展页清除数据后，它们会被删除。开发者无法远程读取。</p>
+
+    <h2>会发送出去的内容</h2>
+    <p>只有在你主动翻译、回译或校对时，相关文字才会离开这台电脑。请求通过 HTTPS，从你的浏览器直接发到你选择的翻译服务，例如 DeepSeek、通义千问、Kimi、硅基流动、OpenAI、百度翻译、Google 翻译，或你填写的自定义 HTTPS 接口。</p>
+    <p>对译的开发者不接收文稿、修改内容或 API 密钥，也不把它们出售或用于广告。收到文字的是你选择的那家翻译服务，处理方式以其自己的隐私规则为准。</p>
+
+    <h2>权限</h2>
+    <ul>
+      <li>查找已打开的标签页：只用来确认对译页面是否已经打开，避免重复新建。不读取其他网站的内容，也不记录浏览历史。</li>
+      <li>访问列出的翻译接口：只用来发送你要求翻译的文字。</li>
+      <li>自定义接口：保存或测试时，Chrome 会另外询问是否允许访问那个网址。你拒绝后，对译不会连接该地址。</li>
+    </ul>
+
+    <h2>联系</h2>
+    <p>对这项说明有疑问，请通过 GitHub 仓库 <a href="https://github.com/hei5417-ux/facing">hei5417-ux/facing</a> 联系。</p>
+  </main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "对译",
-  "version": "1.6.28",
+  "version": "1.6.29",
   "description": "英文与中文对照编辑。点图标即可打开，不需要本机启动脚本。",
   "action": {
     "default_title": "打开对译",
@@ -25,6 +25,15 @@
     "tabs"
   ],
   "host_permissions": [
+    "https://api.deepseek.com/*",
+    "https://dashscope.aliyuncs.com/*",
+    "https://api.openai.com/*",
+    "https://api.moonshot.cn/*",
+    "https://api.siliconflow.cn/*",
+    "https://translation.googleapis.com/*",
+    "https://fanyi-api.baidu.com/*"
+  ],
+  "optional_host_permissions": [
     "https://*/*"
   ],
   "content_security_policy": {

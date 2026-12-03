@@ -113,7 +113,7 @@
 
         <div class="welcome-foot">
           <button type="button" id="welcomeApiHint" class="text-link">尚未配置 API Key · 点击 30 秒完成配置</button>
-
+          <a class="text-link" href="https://hei5417-ux.github.io/facing/privacy.html" target="_blank" rel="noopener">隐私说明</a>
         </div>
 
         <div id="recentWrap" class="recent" hidden>
@@ -157,6 +157,24 @@
 
   <input id="fileInput" type="file" accept=".pdf,.docx,.doc,.md,.markdown,.txt,.facing" hidden>
   <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <dialog id="privacyDialog" class="modal privacy-modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>使用前请先了解</h3>
+      </div>
+      <p class="modal-desc">对译在你的电脑上打开英文 PDF 或 Word，做成中英对照，并在你修改中文后回译英文。</p>
+      <ul class="privacy-list">
+        <li>文稿、修改记录和 API 密钥只保存在这台浏览器里。对译没有自己的服务器，开发者收不到这些内容。</li>
+        <li>当你翻译、回译或校对时，相关文字会通过 HTTPS 直接发给你选择的翻译服务，例如 DeepSeek。该服务按其自己的规则处理这些文字。</li>
+        <li>点击扩展图标时，只会查找是否已经打开了对译页面，不会读取你正在浏览的其他网站。</li>
+      </ul>
+      <div class="privacy-foot">
+        <a class="text-link" href="https://hei5417-ux.github.io/facing/privacy.html" target="_blank" rel="noopener">完整隐私说明</a>
+        <button type="button" id="privacyAgree" class="primary-btn">同意并继续</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Minimalist API Settings Modal -->
   <dialog id="apiDialog" class="modal">

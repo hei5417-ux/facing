@@ -989,6 +989,20 @@ function syncProviderFormUI(resetModel = false) {
   if (resetModel) $('modelInput').value = info.model || '';
 }
 
+function requestCustomHost(baseUrl) {
+  if (!globalThis.chrome?.permissions?.request) return Promise.resolve(true);
+  let parsed;
+  try { parsed = new URL(String(baseUrl || '').trim()); }
+  catch { return Promise.reject(new Error('自定义接口仅支持 https:// 开头的公网地址')); }
+  if (parsed.protocol !== 'https:' || !parsed.hostname) {
+    return Promise.reject(new Error('自定义接口仅支持 https:// 开头的公网地址'));
+  }
+  return chrome.permissions.request({ origins: [`${parsed.origin}/*`] }).then((granted) => {
+    if (!granted) throw new Error('未允许访问该接口地址，无法继续。');
+    return true;
+  });
+}
+
 function openApiModal(customNote = '') {
   $('apiModalNote').textContent = customNote || '保存后，下次用同一浏览器打开 Facing 时会自动加载此配置。';
   $('providerSelect').value = config.provider || 'deepseek';
@@ -1128,11 +1142,13 @@ function init() {
 
   $('testApiBtn').onclick = async () => {
     const msg = $('testResult');
+    const p = $('providerSelect').value;
+    const allow = p === 'custom' ? requestCustomHost($('baseUrlInput').value) : Promise.resolve(true);
     msg.hidden = false;
     msg.className = 'test-msg';
     msg.textContent = '正在测试连接…';
     try {
-      const p = $('providerSelect').value;
+      await allow;
       const res = await (
         await apiPost('test_connection', {
           provider: p,
@@ -1153,6 +1169,13 @@ function init() {
   $('apiForm').onsubmit = async (e) => {
     e.preventDefault();
     const p = $('providerSelect').value;
+    const allow = p === 'custom' ? requestCustomHost($('baseUrlInput').value) : Promise.resolve(true);
+    try {
+      await allow;
+    } catch (err) {
+      toast(err.message || '未允许访问该接口地址');
+      return;
+    }
     config = {
       provider: p,
       key: $('apiKeyInput').value.trim(),
@@ -1195,6 +1218,19 @@ function init() {
     closeEditor();
     saveLibraryNow();
   });
+
+  const privacyDialog = $('privacyDialog');
+  privacyDialog.addEventListener('cancel', (event) => event.preventDefault());
+  $('privacyAgree').onclick = () => {
+    storageSet('facing_privacy_consent_v1', true);
+    privacyDialog.close();
+    restoreSession();
+  };
+  if (storageGet('facing_privacy_consent_v1')) restoreSession();
+  else privacyDialog.showModal();
+}
+
+function restoreSession() {
   const saved = readLibrary().find(item => item.id === storageGet('facing_clean_active_id'))?.project;
   if (!storageGet('facing_clean_at_home_v1') && saved?.pages) {
     try {
