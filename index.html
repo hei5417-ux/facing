@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src https: data: blob:; object-src 'none'; base-uri 'none'">
+  <title>对译 · Facing</title>
+  <meta name="facing-instance" content="facing-clean-v1">
+  <link rel="stylesheet" href="static/style.css?v=1.6.21">
+  <link rel="stylesheet" href="static/flow.css">
+  <link rel="stylesheet" href="static/print.css">
+</head>
+<body>
+  <!-- Thin Top Progress Line -->
+  <div id="topProgress" class="top-progress" hidden>
+    <div id="topProgressFill" class="top-progress-fill"></div>
+  </div>
+
+  <!-- Minimalist Typora-style Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" id="brandHome" class="brand-lockup" title="返回首页">
+        <img class="brand-logo" src="static/logo.png" alt="对译">
+      </button>
+      <div class="doc-cluster" id="docCluster" hidden>
+        <span class="doc-rule"></span>
+        <span class="doc-name" id="docName"></span>
+        <span class="live-status" id="liveStatus" hidden></span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="history-cluster" id="historyCluster" hidden>
+        <button type="button" id="undoBtn" class="history-btn" title="撤销（Ctrl+Z）" aria-label="撤销" disabled>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 7.2 6 4.4M3.2 7.2 6 10"/><path d="M3.5 7.2h5.2a4.1 4.1 0 1 1 0 8.2H7"/></svg>
+        </button>
+        <button type="button" id="redoBtn" class="history-btn" title="重做（Ctrl+Y）" aria-label="重做" disabled>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.8 7.2 10 4.4M12.8 7.2 10 10"/><path d="M12.5 7.2H7.3a4.1 4.1 0 1 0 0 8.2H9"/></svg>
+        </button>
+        <button type="button" id="restoreBtn" class="history-btn" title="回到翻译完成时的稿面，不重新翻译" disabled>复原</button>
+      </div>
+      <button type="button" id="reviewBtn" class="quiet-btn review-btn" hidden aria-pressed="false">审阅模式</button>
+      <button type="button" id="proofBtn" class="quiet-btn proof-btn" hidden aria-pressed="true">校对</button>
+      <button type="button" id="openBtn" class="quiet-btn">导入</button>
+      <button type="button" id="translateBtn" class="quiet-btn" hidden>翻译全文</button>
+
+      <div class="dropdown-wrap" id="exportWrap" hidden>
+        <button type="button" id="exportBtn" class="export-btn">
+          导出
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="export-panel" id="exportMenu" hidden>
+          <div class="export-k">语言</div>
+          <div class="seg" id="exportLang">
+            <button type="button" data-lang="en">英文</button>
+            <button type="button" data-lang="zh">中文</button>
+          </div>
+          <div class="export-k">稿面</div>
+          <div class="seg" id="exportEdition">
+            <button type="button" data-edition="clean" class="on">清稿</button>
+            <button type="button" data-edition="redline">修订版</button>
+          </div>
+          <div class="export-k">格式</div>
+          <div class="seg" id="exportFmt">
+            <button type="button" data-fmt="pdf" class="on">PDF</button>
+            <button type="button" data-fmt="docx">Word</button>
+            <button type="button" data-fmt="md">Markdown</button>
+          </div>
+          <button type="button" id="exportGo" class="primary-btn export-go">导出</button>
+          <button type="button" id="saveProjectBtn" class="quiet-btn export-go">保存 Facing 项目</button>
+        </div>
+      </div>
+
+      <div class="divider-v"></div>
+
+      <button type="button" id="apiBtn" class="api-pill unconfigured" title="设置 AI 翻译接口">
+        <i class="dot"></i>
+        <span id="apiLabel">配置 API</span>
+      </button>
+
+      <button type="button" id="themeBtn" class="icon-btn" title="切换纸张主题（纸白 / 暖宣 / 夜间）" aria-label="切换主题">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="8" cy="8" r="3.3"/>
+          <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Pure Single-Focus Welcome Screen -->
+    <section id="welcome" class="welcome">
+      <div class="welcome-inner">
+        <div class="welcome-head">
+          <img class="welcome-logo" src="static/logo.png" alt="对译">
+          <p class="welcome-lead">导入英文，翻译中文<br>改中文，英文跟着变</p>
+        </div>
+
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="拖入或选择文档">
+          <div class="drop-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 12 15 15"/>
+            </svg>
+          </div>
+          <h2>把文件拖到这里</h2>
+          <p>支持 PDF、Word 和 Facing 项目</p>
+          <button type="button" id="chooseBtn" class="primary-btn lg">选择文件</button>
+        </div>
+
+        <div class="welcome-foot">
+          <button type="button" id="welcomeApiHint" class="text-link">尚未配置 API Key · 点击 30 秒完成配置</button>
+
+        </div>
+
+        <div id="recentWrap" class="recent" hidden>
+          <div class="recent-head">继续编辑</div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facing Dual-Paper Workspace -->
+    <section id="workspace" class="workspace" hidden>
+      <div class="facing-grid">
+        <!-- Left Pane: Source -->
+        <div class="pane">
+          <div class="pane-bar">
+            <span class="pane-heading">
+              <span class="pane-title" id="srcTitle">原文 · English</span>
+            </span>
+            <span class="redline-key" id="redlineKey" hidden>
+              <del class="diff-del">已删原词</del>
+              <ins class="diff-ins">回译修改</ins>
+            </span>
+          </div>
+          <div class="paper-scroll" id="srcScroll"></div>
+        </div>
+
+        <!-- Right Pane: Translation -->
+        <div class="pane">
+          <div class="pane-bar">
+            <span class="pane-heading">
+              <span class="pane-title" id="tgtTitle">译文 · 中文</span>
+              <span id="proofKey" class="proof-key" title="淡蓝色表示疑似错别字、拼写或语法问题" hidden>疑似问题</span>
+            </span>
+            <span class="pane-hint">点按即可修改，移开光标自动回译</span>
+          </div>
+          <div class="paper-scroll" id="tgtScroll"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <input id="fileInput" type="file" accept=".pdf,.docx,.doc,.md,.markdown,.txt,.facing" hidden>
+  <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <!-- Minimalist API Settings Modal -->
+  <dialog id="apiDialog" class="modal">
+    <form id="apiForm" method="dialog" class="modal-card">
+      <div class="modal-head">
+        <h3>翻译接口</h3>
+        <button type="button" class="icon-btn" id="closeApiBtn" aria-label="关闭">✕</button>
+      </div>
+
+      <p class="modal-desc" id="apiModalNote">保存后，下次用同一浏览器打开 Facing 时会自动加载此配置。</p>
+
+      <label class="field">
+        <span>服务商</span>
+        <select id="providerSelect">
+          <option value="deepseek">DeepSeek（国内直连推荐）</option>
+          <option value="baidu">百度翻译（按字符，更便宜）</option>
+          <option value="google">Google 翻译（按字符，更便宜）</option>
+          <option value="qwen">阿里云百炼 · 通义千问</option>
+          <option value="moonshot">Moonshot · Kimi</option>
+          <option value="siliconflow">SiliconFlow · 硅基流动</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">自定义 OpenAI 兼容接口</option>
+        </select>
+      </label>
+
+      <div id="providerHelp" class="provider-tip"></div>
+
+      <label class="field" id="appIdWrap" hidden>
+        <span>APP ID</span>
+        <input id="appIdInput" type="text" placeholder="百度翻译 APP ID" autocomplete="off">
+      </label>
+
+      <label class="field" id="customUrlWrap" hidden>
+        <span>接口地址 (HTTPS)</span>
+        <input id="baseUrlInput" type="url" placeholder="https://your-endpoint.com/v1/chat/completions" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span id="keyLabel">API Key</span>
+        <div class="key-input-row">
+          <input id="apiKeyInput" type="password" placeholder="粘贴 sk-..." autocomplete="off">
+          <button type="button" id="toggleKeyBtn" class="quiet-btn sm">显示</button>
+        </div>
+      </label>
+
+      <label class="field" id="modelWrap">
+        <span>模型名称 <small>（默认已填好推荐模型）</small></span>
+        <input id="modelInput" type="text" placeholder="deepseek-chat" autocomplete="off">
+      </label>
+
+      <div id="testResult" class="test-msg" hidden></div>
+
+      <div class="modal-foot">
+        <button type="button" id="testApiBtn" class="quiet-btn">测试连通性</button>
+        <div class="foot-right">
+          <button type="submit" id="saveApiBtn" class="primary-btn">保存</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="static/pdf.min.js"></script>
+  <script src="static/pdf-layout.js"></script>
+  <script src="static/office.js"></script>
+  <script src="static/bridge.js"></script>
+  <script src="static/flow.js"></script>
+  <script src="static/edits.js"></script>
+  <script src="static/document.js"></script>
+  <script src="static/workspace.js"></script>
+  <script src="static/proof.js"></script>
+  <script src="static/app.js"></script>
+  <script src="static/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+.paper-scroll {
+  overflow-anchor: none;
+}
+
+.flow-sheet {
+  flex: none;
+}
+
+.flow-sheet .sheet-head,
+.flow-sheet .sheet-foot {
+  flex: 0 0 auto;
+}
+
+.flow-sheet .sheet-foot {
+  margin-top: 10px;
+}
+
+.flow-sheet .flow-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.flow-sheet .flow-block {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.flow-sheet .flow-content {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.flow-sheet .flow-content td,
+.flow-sheet .flow-content th {
+  overflow-wrap: anywhere;
+}
+
+.flow-sheet .flow-content .layout-table {
+  table-layout: fixed;
+}
+
+.flow-sheet .flow-content .layout-table td {
+  vertical-align: top;
+}
+
+.flow-sheet .sheet-head .flow-block,
+.flow-sheet .sheet-foot .flow-block {
+  font-size: 10.5px !important;
+  line-height: 1.35 !important;
+}
+
+.flow-sheet.flow-oversize {
+  height: auto !important;
+}
+
+.flow-sheet.flow-oversize .flow-body {
+  flex: none;
+}
+
+.flow-tools {
+  z-index: 1;
+}
+
+.inline-edit-target {
+  position: relative;
+}
+
+.inline-edit-preview {
+  display: contents;
+  visibility: hidden;
+}
+
+.inline-edit-target > .seamless-editor {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+
+.inline-edit-target > .inline-cell-editor {
+  text-align: inherit;
+}
+
+#pdf-host .flow-sheet {
+  max-width: none;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  break-after: page;
+  print-color-adjust: exact;
+}
+
+#pdf-host .flow-sheet:last-child {
+  break-after: auto;
+}
+
+#pdf-host .flow-content {
+  cursor: auto;
+}

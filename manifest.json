@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "对译",
+  "version": "1.6.28",
+  "description": "英文与中文对照编辑。点图标即可打开，不需要本机启动脚本。",
+  "action": {
+    "default_title": "打开对译",
+    "default_icon": {
+      "16": "static/icon-16.png",
+      "32": "static/icon-32.png",
+      "48": "static/icon-48.png",
+      "128": "static/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "static/icon-16.png",
+    "32": "static/icon-32.png",
+    "48": "static/icon-48.png",
+    "128": "static/icon-128.png"
+  },
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

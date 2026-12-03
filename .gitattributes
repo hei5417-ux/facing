@@ -1,0 +1,3 @@
+static/pdf.min.js linguist-vendored
+static/pdf.worker.min.js linguist-vendored
+docs/*.mp4 linguist-generated

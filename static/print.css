@@ -1,0 +1,30 @@
+@media print {
+  @page { margin: 10mm; }
+  .topbar,
+  .welcome,
+  .toast-box,
+  .modal,
+  .top-progress,
+  .pane-bar { display: none !important; }
+  body.print-src .facing-grid .pane:last-child,
+  body.print-tgt .facing-grid .pane:first-child { display: none !important; }
+  html, body, .stage, .workspace, .facing-grid, .pane, .paper-scroll {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  body.print-src .facing-grid,
+  body.print-tgt .facing-grid {
+    display: block !important;
+    gap: 0 !important;
+    background: #fff !important;
+  }
+  .sheet {
+    box-shadow: none !important;
+    break-after: page;
+    margin: 0 auto;
+  }
+  .flow-callout { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet:last-child { break-after: auto; }
+}
